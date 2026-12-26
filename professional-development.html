@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional Development | Sushma Joshi</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
+
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-slate: #0f172a;
+      --bg-slate-soft: #1e293b;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #0ea5e9;
+      --accent-dark: #0284c7;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 16px 20px 28px;
+    }
+
+    .sj-container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .sj-topnav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 22px;
+      margin-bottom: 20px;
+    }
+
+    .sj-brand {
+      font-weight: 700;
+      color: var(--bg-slate);
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .sj-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sj-nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .sj-nav-links a.active,
+    .sj-nav-links a:hover {
+      background: #e0f2fe;
+      color: var(--accent-dark);
+    }
+
+    .sj-banner {
+      background: linear-gradient(135deg, var(--bg-slate) 0%, var(--bg-slate-soft) 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 36px 40px;
+      margin-bottom: 32px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.15);
+    }
+
+    .sj-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+
+    .sj-banner h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2rem;
+      line-height: 1.22;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #f8fafc;
+    }
+
+    .sj-banner p {
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      max-width: 720px;
+    }
+
+    .sj-section {
+      margin-bottom: 36px;
+    }
+
+    .sj-section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .sj-section-header {
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .sj-section-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--bg-slate);
+    }
+
+    .sj-section-header span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .sj-timeline {
+      position: relative;
+      padding-left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .sj-timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: #cbd5e1;
+    }
+
+    .sj-era {
+      position: relative;
+    }
+
+    .sj-era-dot {
+      position: absolute;
+      left: -28px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-slate);
+      border: 3px solid var(--accent);
+    }
+
+    .sj-era-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .sj-era-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .sj-era-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--bg-slate);
+    }
+
+    .sj-era-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: #e0f2fe;
+      color: var(--accent-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .sj-item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sj-item {
+      padding-left: 14px;
+      border-left: 2px solid var(--border);
+    }
+
+    .sj-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .sj-item-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--bg-slate);
+    }
+
+    .sj-item-org {
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .sj-item-date {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      white-space: nowrap;
+    }
+
+    .sj-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .sj-impact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .sj-impact-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .sj-impact-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--bg-slate);
+    }
+
+    .sj-impact-sub {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .sj-impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .sj-impact-col h4 {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .sj-impact-col p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .sj-footer {
+      margin-top: 32px;
+      background: var(--bg-slate);
+      color: #cbd5e1;
+      border-radius: 12px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+    }
+
+    .sj-footer a {
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+
+    @media (max-width: 900px) {
+      .sj-banner { padding: 28px 24px; }
+      .sj-impact-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 10px 12px 20px; }
+      .sj-banner h1 { font-size: 1.6rem; }
+      .sj-era-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sj-container">
+    <nav class="sj-topnav" aria-label="Primary Navigation">
+      <a class="sj-brand" href="index.html">Sushma Joshi</a>
+      <div class="sj-nav-links">
+        <a href="index.html">Overview</a>
+        <a class="active" href="professional-development.html">Professional Development</a>
+        <a href="skills.html">Skills &amp; Credentials</a>
+      </div>
+    </nav>
+
+    <section class="sj-banner">
+      <div class="sj-eyebrow">Continuous Learning &amp; Leadership Growth</div>
+      <h1>Professional Development</h1>
+      <p>
+        From foundational software engineering recognition to executive management training, graduate studies at Gies College of Business (UIUC), and community STEM mentorship.
+      </p>
+    </section>
+
+    <section class="sj-section">
+      <div class="sj-section-header">
+        <h2>Leadership &amp; Academic Timeline</h2>
+        <span>2012 to Present</span>
+      </div>
+
+      <div class="sj-timeline">
+        <div class="sj-era">
+          <div class="sj-era-dot"></div>
+          <div class="sj-era-card">
+            <div class="sj-era-top">
+              <h3 class="sj-era-title">Strategic Leadership &amp; Academic Evolution</h3>
+              <span class="sj-era-badge">2025 to Present</span>
+            </div>
+            <div class="sj-item-list">
+              <div class="sj-item">
+                <div class="sj-item-head">
+                  <div class="sj-item-title">Master of Business Administration (iMBA) <span class="sj-item-org">| Gies College of Business (UIUC)</span></div>
+                  <div class="sj-item-date">Incoming, Jan 2027</div>
+                </div>
+                <p>Building on the iMSM foundation to deepen executive strategy, organizational leadership, and enterprise transformation capabilities.</p>
+              </div>
+              <div class="sj-item">
+                <div class="sj-item-head">
+                  <div class="sj-item-title">Value Chain Management <span class="sj-item-org">| Gies College of Business (UIUC)</span></div>
+                  <div class="sj-item-date">Sep 2026</div>
+                </div>
+                <p>Mastering the strategic orchestration of operations and digital ecosystems to drive maximum enterprise value.</p>
+              </div>
+              <div class="sj-item">
+                <div class="sj-item-head">
+                  <div class="sj-item-title">Strategic Leadership &amp; Management <span class="sj-item-org">| Gies College of Business (UIUC)</span></div>
+                  <div class="sj-item-date">Jan 2026</div>
+                </div>
+                <p>Developing frameworks to lead cross-functional organizations, build clear strategic visions, and manage complex change under uncertainty.</p>
+              </div>
+              <div class="sj-item">
+                <div class="sj-item-head">
+                  <div class="sj-item-title">Women in Business: Connecting &amp; Leading <span class="sj-item-org">| Gies College of Business (UIUC)</span></div>
+                  <div class="sj-item-date">Mar 2025</div>
+                </div>
+                <p>Expanding core executive competencies to build impactful, collaborative professional networks.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sj-era">
+          <div class="sj-era-dot"></div>
+          <div class="sj-era-card">
+            <div class="sj-era-top">
+              <h3 class="sj-era-title">Management Mastery &amp; Team Dynamics</h3>
+              <span class="sj-era-badge">2023</span>
+            </div>
+            <div class="sj-item-list">
+              <div class="sj-item">
+                <div class="sj-item-head">
+                  <div class="sj-item-title">Leadership Essentials &amp; Self-Leadership <span class="sj-item-org">| McKinsey &amp; Company</span></div>
+                  <div class="sj-item-date">May 2023</div>
+                </div>
+                <p>Cultivated the foundational habits required to ask the right questions, take clear personal responsibility, and guide projects through volatility.</p>
+              </div>
+              <div class="sj-item">
+                <div class="sj-item-head">
+                  <div class="sj-item-title">Team Leadership &amp; Business Leadership <span class="sj-item-org">| McKinsey &amp; Company</span></div>
+                  <div class="sj-item-date">Mar to Apr 2023</div>
+                </div>
+                <p>Focused on organizing ideas clearly across business units, optimizing group dynamics, and aligning cross-functional teams with corporate goals.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sj-era">
+          <div class="sj-era-dot"></div>
+          <div class="sj-era-card">
+            <div class="sj-era-top">
+              <h3 class="sj-era-title">Industry Foundations &amp; Operational Core</h3>
+              <span class="sj-era-badge">2012 to 2016</span>
+            </div>
+            <div class="sj-item-list">
+              <div class="sj-item">
+                <div class="sj-item-head">
+                  <div class="sj-item-title">Associate, Life Management (ALMI) &amp; Customer Service (ACS) <span class="sj-item-org">| LOMA</span></div>
+                  <div class="sj-item-date">2016</div>
+                </div>
+                <p>Built a deep, structured understanding of complex insurance operations, back-office workflows, and customer-centric digital delivery systems.</p>
+              </div>
+              <div class="sj-item">
+                <div class="sj-item-head">
+                  <div class="sj-item-title">Jackson's Old Hickory Award <span class="sj-item-org">| Senior Web Developer Era</span></div>
+                  <div class="sj-item-date">2012</div>
+                </div>
+                <p>Earned early in my career for a major corporate website rebuild. Served as a foundational validation of my ability to spot structural risks, take responsibility for critical architecture, and bring human judgment to technical execution.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sj-section">
+      <div class="sj-section-header">
+        <h2>Community Impact &amp; Mentorship</h2>
+        <span>Women in Technology Tennessee (WiTT)</span>
+      </div>
+
+      <div class="sj-impact-card">
+        <div class="sj-impact-top">
+          <div>
+            <h3 class="sj-impact-title">Workshop Leader &amp; Mentor</h3>
+            <div class="sj-impact-sub">TWISTER Conference, Adventure Science Center, Nashville</div>
+          </div>
+          <span class="sj-era-badge">3-Year Tenure</span>
+        </div>
+
+        <div class="sj-impact-grid">
+          <div class="sj-impact-col">
+            <h4>The Mission</h4>
+            <p>Dedicated three consecutive years to informing, motivating, and empowering middle and high school girls (grades 7th to 12th) to pursue higher education and careers in STEAM.</p>
+          </div>
+          <div class="sj-impact-col">
+            <h4>The Experience</h4>
+            <p>Designed and led four 55-minute interactive, hands-on technology labs. Acted as a career mentor by sharing real-world industry insights, answering critical questions, and making complex tech concepts approachable.</p>
+          </div>
+          <div class="sj-impact-col">
+            <h4>Strategic Support</h4>
+            <p>Partnered in the promotion and delivery of WiTT's flagship event, which awards up to $5,000 in college scholarships directly to students pursuing technology-related fields.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sj-footer">
+      <div>Sushma Joshi &bull; Franklin / Nashville, TN &bull; www.sushmajoshi.com</div>
+      <div>
+        <a href="mailto:connectwithsushma@gmail.com">connectwithsushma@gmail.com</a> &bull;
+        <a href="https://www.linkedin.com/in/sushmajoshi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
